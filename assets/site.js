@@ -47,3 +47,23 @@
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){})}
   })});
 })();
+
+/* Besucher-Meldung (ohne Cookies, ohne Speicher im Browser) */
+(function(){
+  if(location.protocol!=='https:'||/claude|localhost|netlify\.app/.test(location.hostname))return;
+  var started=false,sent=false,step=1;
+  function ping(t,x){var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+    var q=new URLSearchParams(location.search),b=JSON.stringify(Object.assign({t:t,p:location.pathname,r:r===location.hostname?'':r,d:matchMedia('(pointer:coarse)').matches?'Handy':'Desktop',u:q.get('utm_source')||''},x||{}));
+    try{navigator.sendBeacon?navigator.sendBeacon('/api/visit',new Blob([b],{type:'application/json'})):fetch('/api/visit',{method:'POST',body:b,keepalive:true})}catch(e){}}
+  window.ZinPing=function(t,x){if(t==='lead')sent=true;ping(t,x)};
+  var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+  if(ref!==location.hostname)ping('visit');
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('.opt[data-k]');
+    if(o&&o.dataset.k==='purpose'&&!started){started=true;ping('funnel',{z:(o.querySelector('b')||{}).textContent||''})}
+    if(o&&o.dataset.k==='pack'){var n=o.querySelector('b');ping('pack',{x:n?n.textContent:o.dataset.v})}
+    var a=e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href*="wa.me"]');
+    if(a)ping('contact',{k:a.href.indexOf('wa.me')>-1?'WhatsApp':a.href.slice(0,4)==='tel:'?'Anruf':'E-Mail'});
+  });
+  addEventListener('pagehide',function(){if(!started||sent)return;var s=document.querySelector('.fn-step.on');step=s?+s.dataset.step:step;if(step>=2&&step<=5)ping('abandon',{s:String(step)});started=false});
+})();
