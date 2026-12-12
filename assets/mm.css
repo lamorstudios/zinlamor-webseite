@@ -55,3 +55,6 @@
 .trk-meta{flex:1;width:auto}
 .trk-meta span{white-space:normal}
 .trk-wave{display:none}
+.mm-sum{margin-bottom:8px}
+.mm-save{font-size:14px;margin:0 0 20px;color:var(--soft);min-height:1.2em}
+.mm-save.on{color:#4ade80;font-weight:600}
