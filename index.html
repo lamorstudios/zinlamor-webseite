@@ -25,6 +25,7 @@
 <link rel="preload" href="assets/fonts/interdisplay-800.woff" as="font" type="font/woff" crossorigin/>
 <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin/>
 <link rel="stylesheet" href="assets/site.css?v=20261118"/>
+<link rel="stylesheet" href="assets/mm.css?v=20261212"/>
 <link rel="preload" href="assets/media/zinlamor-imagevideo-poster.webp" as="image" type="image/webp" fetchpriority="high"/>
 <meta name="geo.region" content="DE-BY"/>
 <meta name="geo.placename" content="München"/>
@@ -361,8 +362,9 @@
         <p class="hero-lead">Profi-Studio in Giesing mieten. Equipment inklusive, 24/7 buchbar, mit oder ohne Produzent.</p>
         <div class="row">
           <a class="btn btn-rec magnet" href="#anfrage">Session anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost magnet" href="#preise">Preis berechnen</a>
+          <a class="btn btn-ghost btn-mm magnet" href="#mixmaster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>Mix &amp; Master bestellen</a>
         </div>
+        <p class="hero-hint">Studio ab <b>105 € für 3 Std.</b> · Mix &amp; Master ab <b>65 € pro Song</b> · <a href="#preise" style="color:inherit">Preis berechnen</a></p>
       </div>
       <figure class="hero-media"><video id="heroImg" autoplay muted loop playsinline preload="auto" poster="assets/media/zinlamor-imagevideo-poster.webp" aria-label="Imagevideo: das ZINLAMOR Studio in München"><source src="assets/media/zinlamor-imagevideo.mp4" type="video/mp4"></video><span class="chip"><span class="label" style="color:#fff"><i></i>Live aus dem Studio</span></span></figure>
     </div>
@@ -487,6 +489,21 @@
   </div>
 </section>
 
+<section class="sec" id="hoerproben">
+  <div class="wrap">
+    <div class="head" data-r><span class="label"><i></i>Hörproben</span><h2>Entstanden bei ZINLAMOR.</h2><p>Songs, die bei uns im Studio aufgenommen wurden. Kopfhörer auf.</p></div>
+    <div class="tracks" data-r>
+      <article class="trk" data-src="assets/audio/ilias-alte-bilder.mp3">
+        <div class="trk-cover"><button class="trk-play" aria-label="Alte Bilder abspielen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+        <div class="trk-meta"><b>Alte Bilder</b><span>Ilias</span><div class="trk-wave" aria-hidden="true"></div><div class="trk-tm"><span class="cur">0:00</span><span class="dur">–:––</span></div><div class="trk-chips"><span>Recording</span><span>Mix &amp; Master</span></div></div>
+      </article>
+      <article class="trk" data-src="assets/audio/ilias-fliesen.mp3">
+        <div class="trk-cover"><button class="trk-play" aria-label="Fliesen abspielen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+        <div class="trk-meta"><b>Fliesen</b><span>Ilias</span><div class="trk-wave" aria-hidden="true"></div><div class="trk-tm"><span class="cur">0:00</span><span class="dur">–:––</span></div><div class="trk-chips"><span>Recording</span><span>Mix &amp; Master</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
 <section class="sec" id="erklaerfilm">
   <div class="wrap film">
     <div class="phone" data-r>
@@ -557,6 +574,45 @@
   </div>
 </section>
 
+<section class="sec t-glow" id="mixmaster">
+  <div class="wrap">
+    <div class="head" data-r><span class="label"><i></i>Mix &amp; Master</span><h2>Mix &amp; Master für deinen Song.</h2><p>Du schickst uns deine Spuren, Nick Lamor mischt und mastert deinen Song – fertig für Spotify, YouTube und Co.</p></div>
+    <div class="mm">
+      <div class="mm-card" data-r>
+        <span class="mm-tag">So läuft’s</span>
+        <div class="mm-steps">
+          <div class="mm-st"><span class="n">1</span><div><b>Leistung und Anzahl wählen</b><span>Mix, Mastering oder beides – für einen oder mehrere Songs.</span></div></div>
+          <div class="mm-st"><span class="n">2</span><div><b>Spuren schicken</b><span>Als Download-Link (Google Drive, WeTransfer) – direkt hier oder per Antwort-Mail.</span></div></div>
+          <div class="mm-st"><span class="n">3</span><div><b>Fertigen Song bekommen</b><span>Du bekommst die fertigen Dateien per Download-Link.</span></div></div>
+        </div>
+        <div class="mm-opts" role="group" aria-label="Leistung wählen">
+          <button type="button" class="mm-opt" data-p="166.5" data-t="Mix &amp; Master" aria-pressed="true"><span><b>Mix &amp; Master <span class="mm-badge">Beliebt</span></b><small>Komplett fertig für Streaming</small></span><span class="p"><s>185 €</s>166,50 €</span></button>
+          <button type="button" class="mm-opt" data-p="120" data-t="Mix" aria-pressed="false"><span><b>Nur Mix</b><small>Abmischung deiner Spuren</small></span><span class="p">120 €</span></button>
+          <button type="button" class="mm-opt" data-p="65" data-t="Mastering" aria-pressed="false"><span><b>Nur Mastering</b><small>Für deinen fertigen Mix</small></span><span class="p">65 €</span></button>
+        </div>
+      </div>
+      <div class="mm-card mm-buy" data-r>
+        <form id="mmForm" novalidate>
+          <span class="mm-tag">Anzahl Songs</span>
+          <div class="mm-cnt"><button type="button" id="mmMinus" aria-label="Weniger Songs">−</button><output id="mmN">1</output><button type="button" id="mmPlus" aria-label="Mehr Songs">+</button></div>
+          <div class="mm-sum"><span>je <span id="mmEach">166,50 €</span></span><strong id="mmTot">166,50 €</strong></div>
+          <div class="mm-f">
+            <input name="name" placeholder="Dein Name" autocomplete="name" required>
+            <input name="email" type="email" placeholder="E-Mail" autocomplete="email" required>
+            <input name="telefon" type="tel" placeholder="Telefon / WhatsApp" autocomplete="tel">
+            <input name="link" placeholder="Link zu deinen Spuren (optional)">
+            <textarea name="nachricht" rows="2" placeholder="Referenz-Song oder Wünsche (optional)"></textarea>
+            <label><input type="checkbox" name="ds" required style="width:auto;margin-top:3px"> Ich habe die <a href="datenschutz.html" style="color:inherit">Datenschutzerklärung</a> gelesen.</label>
+          </div>
+          <button class="btn btn-rec mm-full" id="mmSend" type="submit">Mix &amp; Master bestellen</button>
+          <p class="mm-msg" id="mmMsg"></p>
+          <p class="mm-small">Unverbindliche Bestellung. Wir bestätigen dir den Auftrag und schicken die Rechnung per E-Mail.</p>
+        </form>
+        <div class="mm-ok" id="mmOk" hidden><h3>Bestellung ist da.</h3><p>Wir melden uns mit der Bestätigung und dem Upload-Link.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="sec" id="kontakt">
   <div class="wrap duo">
     <div class="card" data-r>
@@ -812,6 +868,43 @@
     form.classList.remove('open');setTimeout(function(){form.classList.add('open');var f=form.querySelector('.fn-step.on .opt,.fn-step.on input');if(f)f.focus({preventScroll:true})},650)});
   if(location.hash==='#anfrage')setTimeout(function(){window.scrollTo({top:form.getBoundingClientRect().top+scrollY-(innerWidth<760?84:100)});form.classList.add('open')},500);
   go(1,true);
+})();
+</script>
+<script>
+(function(){
+  var p=166.5,t='Mix & Master',n=1,$=function(i){return document.getElementById(i)};
+  var fmt=function(v){return v.toFixed(2).replace('.',',')+' €'};
+  function upd(){$('mmN').textContent=n;$('mmEach').textContent=fmt(p);$('mmTot').textContent=fmt(p*n)}
+  document.querySelectorAll('.mm-opt').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.mm-opt').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');p=+b.dataset.p;t=b.dataset.t;upd()})});
+  $('mmMinus').onclick=function(){if(n>1){n--;upd()}};$('mmPlus').onclick=function(){if(n<20){n++;upd()}};
+  $('mmForm').addEventListener('submit',function(e){e.preventDefault();var f=this.elements;
+    if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ $('mmMsg').textContent='Bitte Name und gültige E-Mail angeben.';return}
+    if(!f.ds.checked){$('mmMsg').textContent='Bitte die Datenschutzerklärung bestätigen.';return}
+    var btn=$('mmSend');btn.disabled=true;btn.textContent='Wird gesendet…';$('mmMsg').textContent='';
+    var ph=(f.telefon.value||'').replace(/[^0-9+]/g,''),wa=ph.replace(/^\+/,'').replace(/^00/,'').replace(/^0/,'49');
+    var sum=t+' · '+n+' Song'+(n>1?'s':'')+' · '+fmt(p*n);
+    fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      service_id:'zinlamor_booking',template_id:'template_1d3s9mj',user_id:'g8L8-qy2CJxYGV-dn',
+      template_params:{booking_id:'MIX-'+Date.now().toString(36).toUpperCase(),client_name:f.name.value.trim(),client_email:f.email.value.trim(),client_phone:f.telefon.value.trim()||'—',client_company:'—',
+        studio_type:'Mix & Master Bestellung',booking_date:'—',booking_time:t+', '+n+' Song'+(n>1?'s':''),booking_price:fmt(p*n),booking_addons:'—',booking_package:'—',
+        notes:'Bestellung: '+sum+'\nSpuren: '+(f.link.value.trim()||'folgen per Mail')+(f.nachricht.value.trim()?'\nWünsche: '+f.nachricht.value.trim():''),
+        confirm_link:wa?'https://wa.me/'+wa:'mailto:'+f.email.value.trim(),reject_link:'mailto:'+f.email.value.trim()}})})
+    .then(function(r){if(!r.ok)throw r.status;try{window.ZinPing&&ZinPing('lead',{z:'Mix & Master',ls:sum,b:fmt(p*n)})}catch(x){}$('mmForm').hidden=true;$('mmOk').hidden=false})
+    .catch(function(){btn.disabled=false;btn.textContent='Mix & Master bestellen';$('mmMsg').innerHTML='Senden hat nicht geklappt. Schreib uns bitte per WhatsApp an +49 178 5624699 oder an info@zinlamor.de.'});
+  });
+  var playing=null;
+  document.querySelectorAll('.trk').forEach(function(tr){
+    var w=tr.querySelector('.trk-wave'),bars=[],btn=tr.querySelector('.trk-play'),cur=tr.querySelector('.cur'),dur=tr.querySelector('.dur'),au=new Audio();au.preload='none';au.src=tr.dataset.src;
+    for(var i=0;i<48;i++){var b=document.createElement('i');b.style.height=(18+Math.abs(Math.sin(i*1.7+tr.dataset.src.length))*72)+'%';w.appendChild(b);bars.push(b)}
+    var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+    var mm=function(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+    au.addEventListener('loadedmetadata',function(){dur.textContent=mm(au.duration)});
+    au.addEventListener('timeupdate',function(){var k=au.duration?au.currentTime/au.duration*bars.length:0;bars.forEach(function(b,j){b.classList.toggle('on',j<k)});cur.textContent=mm(au.currentTime)});
+    au.addEventListener('ended',function(){btn.innerHTML=PLAY});
+    au.addEventListener('error',function(){dur.textContent='bald verfügbar'});
+    btn.addEventListener('click',function(){if(au.paused){if(playing&&playing!==au){playing.pause();playing.dispatchEvent(new Event('ended'))}au.play().catch(function(){dur.textContent='bald verfügbar'});playing=au;btn.innerHTML=PAUSE}else{au.pause();btn.innerHTML=PLAY}});
+    w.addEventListener('click',function(e){if(!au.duration)return;var r=w.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration});
+  });
 })();
 </script>
 </body>
