@@ -491,15 +491,19 @@
 
 <section class="sec" id="hoerproben">
   <div class="wrap">
-    <div class="head" data-r><span class="label"><i></i>Hörproben</span><h2>Entstanden bei ZINLAMOR.</h2><p>Songs, die bei uns im Studio aufgenommen wurden. Kopfhörer auf.</p></div>
+    <div class="head" data-r><span class="label"><i></i>Hörproben</span><h2 style="font-size:clamp(1.8rem,3vw,2.6rem)">Entstanden bei ZINLAMOR.</h2><p>Songs, die bei uns im Studio aufgenommen wurden. Kopfhörer auf.</p></div>
     <div class="tracks" data-r>
       <article class="trk" data-src="assets/audio/ilias-alte-bilder.mp3">
-        <div class="trk-cover"><button class="trk-play" aria-label="Alte Bilder abspielen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
-        <div class="trk-meta"><b>Alte Bilder</b><span>Ilias</span><div class="trk-wave" aria-hidden="true"></div><div class="trk-tm"><span class="cur">0:00</span><span class="dur">–:––</span></div><div class="trk-chips"><span>Recording</span><span>Mix &amp; Master</span></div></div>
+        <button class="trk-play" aria-label="Alte Bilder abspielen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="trk-meta"><b>Alte Bilder</b><span>Ilias</span></div>
+        <div class="trk-wave" aria-hidden="true"></div>
+        <div class="trk-tm"><span class="cur">0:00</span> / <span class="dur">–:––</span></div>
       </article>
       <article class="trk" data-src="assets/audio/ilias-fliesen.mp3">
-        <div class="trk-cover"><button class="trk-play" aria-label="Fliesen abspielen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
-        <div class="trk-meta"><b>Fliesen</b><span>Ilias</span><div class="trk-wave" aria-hidden="true"></div><div class="trk-tm"><span class="cur">0:00</span><span class="dur">–:––</span></div><div class="trk-chips"><span>Recording</span><span>Mix &amp; Master</span></div></div>
+        <button class="trk-play" aria-label="Fliesen abspielen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="trk-meta"><b>Fliesen</b><span>Ilias</span></div>
+        <div class="trk-wave" aria-hidden="true"></div>
+        <div class="trk-tm"><span class="cur">0:00</span> / <span class="dur">–:––</span></div>
       </article>
     </div>
   </div>
@@ -895,14 +899,14 @@
   var playing=null;
   document.querySelectorAll('.trk').forEach(function(tr){
     var w=tr.querySelector('.trk-wave'),bars=[],btn=tr.querySelector('.trk-play'),cur=tr.querySelector('.cur'),dur=tr.querySelector('.dur'),au=new Audio();au.preload='none';au.src=tr.dataset.src;
-    for(var i=0;i<48;i++){var b=document.createElement('i');b.style.height=(18+Math.abs(Math.sin(i*1.7+tr.dataset.src.length))*72)+'%';w.appendChild(b);bars.push(b)}
+    for(var i=0;i<40;i++){var b=document.createElement('i');b.style.height=(18+Math.abs(Math.sin(i*1.7+tr.dataset.src.length))*72)+'%';w.appendChild(b);bars.push(b)}
     var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
     var mm=function(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
     au.addEventListener('loadedmetadata',function(){dur.textContent=mm(au.duration)});
     au.addEventListener('timeupdate',function(){var k=au.duration?au.currentTime/au.duration*bars.length:0;bars.forEach(function(b,j){b.classList.toggle('on',j<k)});cur.textContent=mm(au.currentTime)});
     au.addEventListener('ended',function(){btn.innerHTML=PLAY});
-    au.addEventListener('error',function(){dur.textContent='bald verfügbar'});
-    btn.addEventListener('click',function(){if(au.paused){if(playing&&playing!==au){playing.pause();playing.dispatchEvent(new Event('ended'))}au.play().catch(function(){dur.textContent='bald verfügbar'});playing=au;btn.innerHTML=PAUSE}else{au.pause();btn.innerHTML=PLAY}});
+    au.addEventListener('error',function(){dur.textContent='folgt'});
+    btn.addEventListener('click',function(){if(au.paused){if(playing&&playing!==au){playing.pause();playing.dispatchEvent(new Event('ended'))}au.play().catch(function(){dur.textContent='folgt'});playing=au;btn.innerHTML=PAUSE}else{au.pause();btn.innerHTML=PLAY}});
     w.addEventListener('click',function(e){if(!au.duration)return;var r=w.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration});
   });
 })();
